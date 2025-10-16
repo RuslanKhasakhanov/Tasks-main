@@ -1,0 +1,38 @@
+Верное решение #949997288
+Python 3.10
+# from aperture_sience import O
+
+class Scales:
+    def __init__(self):
+        self.right = self.left = 0
+        
+    def add_right(self, mass):
+        self.right += mass
+        
+    def add_left(self, mass):
+        self.left += mass
+        
+    def get_result(self):
+        if self.right > self.left:
+            return 'Правая чаша тяжелее'
+        if self.right < self.left:
+            return 'Левая чаша тяжелее'
+        return 'Весы в равновесии'
+
+Верное решение #999322763
+Python 3.10
+class Scales:
+    def __init__(self):
+        self.left = self.right = 0
+        
+    def add_right(self, m):
+        self.right += m
+        
+    def add_left(self, m):
+        self.left += m
+        
+    def get_result(self):
+        return {self.right == self.left: 'Весы в равновесии', 
+            self.right > self.left: 'Правая чаша тяжелее',
+            self.right < self.left: 'Левая чаша тяжелее'}[True]
+

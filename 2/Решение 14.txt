@@ -1,0 +1,63 @@
+Верное решение #897291341
+Python 3.10
+class Wordplay:
+    def __init__(self, words=()):
+        self.words = []
+        self.words.extend(words)
+        
+    def add_word(self, word):
+        self.words.append(word)
+        
+    def words_with_length(self, n):
+        return [w for w in self.words if len(w) == n]
+    
+    def only(self, *args):
+        return [w for w in self.words if set(w) <= set(args)]
+
+    def avoid(self, *args):
+        return [w for w in self.words if len(set(w) & set(args)) == 0]
+
+Верное решение #897291341
+Python 3.10
+from copy import copy
+import re
+class Wordplay:
+    def __init__(self, words: list[str, ...] = []) -> None:
+        self.words = copy(words)
+        
+        
+    def add_word(self, text: str) -> None:
+        if text not in self.words:
+            self.words.append(text)
+            
+     
+    def words_with_length(self, n: int) -> list[str, ...]:
+        return [j for j in self.words if len(j) == n]
+    
+    
+    def only(self, *args: str) -> list[str, ...]:
+        alf = set(args)
+        return [i for i in self.words if set(i) <= alf]
+    
+    
+    def avoid(self, *args: str) -> list[str, ...]:
+        alf = '|'.join(args)
+        return [i for i in self.words if not re.search(rf"{alf}", i)]
+
+Верное решение #987918424
+Python 3.10
+class Wordplay:
+    def __init__(self, word=[]):
+        self.word = word
+        self.words = [i for i in self.word if len(self.word)]
+   
+    def add_word(self, text):
+        if text not in self.words:
+            self.words.append(text)
+
+    def words_with_length(self, n):
+         return list(filter(lambda x: len(x) == n, self.words))
+    def only(self, *args):
+         return list(filter(lambda x:  x not in [x for i in x if i not in args], self.words))
+    def avoid(self, *args):
+         return list(filter(lambda x: x not in [x for i in args if i in x], self.words))

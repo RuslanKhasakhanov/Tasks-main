@@ -1,0 +1,102 @@
+Верное решение #917267353
+Python 3.10
+class Todo:
+    def __init__(self):
+        self.things = []
+
+    def add(self, thing, priority):
+        self.things.append((thing, priority))
+
+    def get_by_priority(self, priority):
+        return [t for t, p in self.things if p == priority]
+
+    def get_low_priority(self):
+        priority = min(map(lambda t: t[1], self.things)) if self.things else None
+        return self.get_by_priority(priority)
+
+    def get_high_priority(self):
+        priority = max(map(lambda t: t[1], self.things)) if self.things else None
+        return self.get_by_priority(priority)
+
+Верное решение #993582870
+Python 3.10
+from typing import List, Tuple
+
+
+class Todo:
+    def __init__(self) -> None:
+        '''Экземпляр класса Todo должен иметь один атрибут: things 
+        — изначально пустой список дел, которые нужно выполнить'''
+        self.things = []
+
+    def add(self, to, do) -> None:
+        '''метод, принимающий название дела и его приоритет (целое число)
+        и добавляющий данное дело в список дел в виде кортежа:
+        (<название дела>, <приоритет>)'''
+        self.things.append((to, do))
+
+    def __min_max__(self, func: min or max = max, n: int = 0) -> List[str]:
+        '''\
+        Внутренний метод, принимает функцию min или max(по умолчанию) и приоритет n (0 по умолчанию).
+        Проверяет n и список дел на существование.
+        Возвращает список названий дел, имеющих минимальный, максимальный или заданный n приоритет'''
+        def gen_list(n): return [x[0] for x in self.things if x[1] == n]
+        if not n and self.things:
+            n = func(x[1] for x in self.things)
+        return gen_list(n) if n else []
+
+    def get_by_priority(self, n: int) -> List[str]:
+        '''\
+        Метод, принимающий в качестве аргумента целое число n 
+        и возвращающий список названий дел, имеющих приоритет n'''
+        return self.__min_max__(n=n)
+
+    def get_low_priority(self) -> List[str]:
+        '''\
+        Метод, возвращающий список названий дел,
+        имеющих самый НИЗКИЙ приоритет'''
+        return self.__min_max__(min)
+
+    def get_high_priority(self) -> List[str]:
+        '''\
+        Метод, возвращающий список названий дел, 
+        имеющих самый ВЫСОКИЙ приоритет '''
+        return self.__min_max__(max)
+
+Верное решение #991140637
+Python 3.10
+class Todo:
+    def __init__(self):
+        self.things = []
+
+    def add(self, case, priority):
+        self.things.append((case, priority))
+
+    def get_by_priority(self, num):
+        if not self.things:
+            return self.things
+        else:
+            return [i[0] for i in self.things if i[1] == num]
+
+    def get_low_priority(self):
+        if not self.things:
+            return self.things
+        else:
+            low = min(self.things, key=lambda x: x[1])[1]
+            res = []
+            for i in self.things:
+                if i[1] == low:
+                    res.append(i[0])
+            return res
+            
+
+    def get_high_priority(self):
+        if not self.things:
+            return self.things
+        else:
+            high = max(self.things, key=lambda x: x[1])[1]
+            res = []
+            for i in self.things:
+                if i[1] == high:
+                    res.append(i[0])
+            return res

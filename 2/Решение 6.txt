@@ -1,0 +1,36 @@
+Верное решение #949995754
+Python 3.10
+# from aperture_sience import a
+
+class Gun:
+    def __init__(self):
+        self.shots = 0
+    
+    def shoot(self):
+        if self.shots % 2:
+            print('paf')
+        else:
+            print('pif')
+        self.shots += 1
+
+Верное решение #1001397181
+Python 3.10
+class Gun:
+    def __init__(self):
+        self.stack = ['pif', 'paf']
+        self.count = 0
+
+    def shoot(self):
+        print(self.stack[self.count % 2])
+        self.count += 1
+
+Верное решение #1001397181
+Python 3.10
+class Gun:
+    def __init__(self):
+        self.stack = ['pif', 'paf']
+        self.count = 0
+
+    def shoot(self):
+        print(self.stack[self.count % 2])
+        self.count += 1

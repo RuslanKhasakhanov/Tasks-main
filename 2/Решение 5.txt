@@ -1,0 +1,40 @@
+Верное решение #949995036
+Python 3.10
+# from aperture_sience import L
+
+class Bee:
+    def __init__(self, x=0, y=0):
+        self.x = x
+        self.y = y
+
+    def move_up(self, n):
+        self.y += n
+
+    def move_down(self, n):
+        self.y -= n
+
+    def move_right(self, n):
+        self.x += n
+
+    def move_left(self, n):
+        self.x -= n
+
+Верное решение #1000074637
+Python 3.10
+class Bee:
+    def __init__(self, x=0, y=0):
+        self.__dict__['x'] = x
+        self.__dict__['y'] = y
+    
+    def move_up(self, n):
+        self.y += n
+    
+    def move_down(self, n):
+        self.__dict__['y'] -= n
+    
+    def move_right(self, n):
+        self.x += n
+    
+    def move_left(self, n):
+        self.x -= n
+

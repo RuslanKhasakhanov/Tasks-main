@@ -1,0 +1,35 @@
+Верное решение #968904778
+Python 3.10
+class Bee:
+    def __init__(self, x=0, y=0):
+        self.x = x
+        self.y = y
+    
+    def move_up(self, n):
+        self.y += n
+    
+    def move_down(self, n):
+        self.y -= n
+    
+    def move_right(self, n):
+        self.x += n
+    
+    def move_left(self, n):
+        self.x -= n
+
+Верное решение #999999208
+Python 3.10
+from math import pi
+class Circle:
+    def __init__(self, radius):
+        self.__dict__['radius'] = radius
+        self.__dict__['diameter'] = radius * 2
+        self.__dict__['area'] = pi * radius ** 2
+
+Верное решение #986393045
+Python 3.10
+class Circle:
+    def __init__(self, r):
+        self.radius = r
+        self.diameter = 2 * r
+        self.area = 3.141592653589793 * r ** 2

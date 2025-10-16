@@ -1,0 +1,58 @@
+Верное решение #949996488
+Python 3.10
+# from aperture_sience import D
+
+class Gun:
+    def __init__(self):
+        self.shots = 0
+    
+    def shoot(self):
+        if self.shots % 2:
+            print('paf')
+        else:
+            print('pif')
+        self.shots += 1
+        
+    def shots_count(self):
+        return self.shots
+    
+    def shots_reset(self):
+        self.shots = 0
+
+Верное решение #1000888502
+Python 3.10
+class Gun:
+    def __init__(self):
+        self.pif = 'pif'
+        self.paf = 'paf'
+        self.count = 0
+
+    def shoot(self):
+        print(self.pif)
+        self.count += 1
+        self.pif, self.paf = self.paf, self.pif
+
+    def shots_count(self, n=0):
+        return self.count
+
+    def shots_reset(self):
+        self.count = 0
+        self.pif = 'pif'
+        self.paf = 'paf'
+
+Верное решение #998203102
+Python 3.10
+from itertools import cycle
+
+class Gun:
+    def __init__(self):
+        self.sound = cycle(('pif', 'paf'))
+        self.count = 0
+    def shoot(self):
+        self.count+=1
+        print(next(self.sound))
+    def shots_reset(self):
+        self.count = 0
+        self.sound = cycle(('pif', 'paf'))
+    def shots_count(self):
+        return self.count

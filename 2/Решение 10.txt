@@ -1,0 +1,48 @@
+Верное решение #897278058
+Python 3.10
+class Numbers:
+    def __init__(self):
+        self.nums = []
+        
+    def add_number(self, n):
+        self.nums.append(n)
+            
+    def get_even(self):
+        return [n for n in self.nums if n % 2 == 0]
+    
+    def get_odd(self):
+        return [n for n in self.nums if n % 2 == 1]
+
+Верное решение #999328894
+Python 3.10
+class Numbers:
+    def __init__(self):
+        self.lst = []
+        
+    def add_number(self, n):
+        self.lst += [n]
+        
+    def get_even(self):
+        return list(filter(lambda x: x%2==0, self.lst))
+    
+    def get_odd(self):
+        return list(filter(lambda x: x&1, self.lst))  
+
+Верное решение #994348348
+Python 3.10
+class Numbers:
+    def __init__(self):
+        self.evlst = []
+        self.oddlst = []
+        
+    def add_number(self, n):
+        if n % 2 == 0:
+            self.evlst.append(n)
+        else:
+            self.oddlst.append(n)
+            
+    def get_even(self):
+        return self.evlst[:]
+    
+    def get_odd(self):
+        return self.oddlst[:]

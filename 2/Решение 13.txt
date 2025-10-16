@@ -1,0 +1,63 @@
+Верное решение #954097460
+Python 3.10
+class Postman:
+    def __init__(self):
+        self.delivery_data = []
+
+    def add_delivery(self, street, house, apartment):
+        self.delivery_data.append((street, house, apartment))
+
+    def get_houses_for_street(self, street):
+        return list({h: None for s, h, _ in self.delivery_data if s == street})
+
+    def get_flats_for_house(self, street, house):
+        return list({a: None for s, h, a in self.delivery_data if s == street and h == house})
+
+Верное решение #999655019
+Python 3.10
+class Postman:
+    def __init__(self):
+        self.delivery_data = []
+    def add_delivery(self, street, house, flat):
+        self.delivery_data.append((street, house, flat))
+    def get_houses_for_street(self, street):
+        if len(self.delivery_data) == 0:
+            return []
+        res = []
+        for i in self.delivery_data:
+            if i[0] == street and i[1] not in res:
+                res.append(i[1])
+        return res
+    def get_flats_for_house(self, street, house):
+        if len(self.delivery_data) == 0:
+            return []
+        res = []
+        for i in self.delivery_data:
+            if i[0] == street and i[1] == house and i[2] not in res:
+                res.append(i[2])
+        return res
+
+Верное решение #993509028
+Python 3.10
+from collections import OrderedDict
+
+
+class Postman:
+    
+    def __init__(self):
+        self.delivery_data = []
+    
+    def add_delivery(self, street, building_num, apart_num):
+        if (street, building_num, apart_num) not in self.delivery_data:
+            self.delivery_data.append((street, building_num, apart_num))
+        
+    def get_houses_for_street(self, street):
+        buildings = [i[1] for i in self.delivery_data if i[0] == street]
+        res = []
+        for i in buildings:
+            if i not in res:
+                res.append(i)
+        return res
+                
+    def get_flats_for_house(self, street, building_num):
+        return [i[2] for i in self.delivery_data if i[0] == street and i[1] == building_num]

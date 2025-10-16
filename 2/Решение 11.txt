@@ -1,0 +1,52 @@
+Верное решение #897282775
+Python 3.10
+class TextHandler:
+    def __init__(self):
+        self.words = []
+        self.shortest = 0
+        self.longest = 0
+        
+    def add_words(self, words):
+        words = words.split()
+        self.words.extend(words)
+        self.shortest = min(map(len, self.words))
+        self.longest = max(map(len, self.words))
+        
+    def get_shortest_words(self):
+        return [w for w in self.words if len(w) == self.shortest]
+    
+    def get_longest_words(self):
+        return [w for w in self.words if len(w) == self.longest]
+
+Верное решение #996193072
+Python 3.10
+class TextHandler:
+    def __init__(self):
+        self.text_ = []
+
+    def add_words(self, str_):
+        self.text_.extend(str_.split())
+        self.text_.sort(key=len)
+        self.min_ = len(self.text_[0])
+        self.max_ = len(self.text_[-1])
+
+    def get_shortest_words(self):
+        return [i for i in self.text_ if len(i) == self.min_]
+
+    def get_longest_words(self):
+        return [j for j in self.text_ if len(j) == self.max_]
+
+Верное решение #989363802
+Python 3.10
+class TextHandler:
+    def __init__(self):
+        self.words = {}
+    def add_words(self, words):
+        for w in words.split():
+             self.words[len(w)] = self.words.get(len(w), []) + [w]
+    def get_shortest_words(self):
+        if len(self.words) == 0: return []
+        return self.words[min(self.words)]
+    def get_longest_words(self):
+        if len(self.words) == 0: return []
+        return self.words[max(self.words)]
